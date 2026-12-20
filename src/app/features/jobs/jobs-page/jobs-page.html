@@ -1,0 +1,15 @@
+<main class="container">
+  <h1>Вакансії</h1>
+
+  <div class="jobs-grid">
+    @for (job of jobs; track job.id) {
+      <app-job-card
+        [job]="job"
+        [isFavorite]="favorites().includes(job.id)"
+        (favorite)="toggleFavorite($event)"
+      />
+    } @empty {
+      <p>Немає доступних вакансій</p>
+    }
+  </div>
+</main>

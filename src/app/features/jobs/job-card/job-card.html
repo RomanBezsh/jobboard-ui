@@ -1,0 +1,17 @@
+<article class="job-card">
+    <h2>{{ job().title }}</h2>
+    <p>{{ job().company }}</p>
+
+    <div class="stack">
+        @for (tech of job().stack; track $index) {
+            <span>{{ tech }}</span>
+        }
+    </div>
+
+    <p>{{ job().remote ? 'Remote' : 'Office' }}</p>
+    <p>{{ job().status }}</p>
+
+    <button (click)="toggleFavorite()">
+        {{ isFavorite() ? 'В обраному' : 'В обране'}}
+    </button>
+</article>
