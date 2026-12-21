@@ -1,0 +1,8 @@
+.error {
+  color: #dc2626;
+  font-size: 13px;
+}
+
+.ng-invalid.ng-touched {
+  border-color: #dc2626;
+}

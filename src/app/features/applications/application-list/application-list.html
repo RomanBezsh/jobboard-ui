@@ -1,0 +1,18 @@
+<h1>My applications</h1>
+
+<a routerLink="/applications/new"> New application </a>
+
+@for (application of applications(); track application.id) {
+  <article>
+    <h3>{{ getJobTitle(application.jobId) }}</h3>
+
+    <p>{{ application.date }}</p>
+    <p>{{ application.status }}</p>
+    <p>{{ application.note }}</p>
+
+    <a [routerLink]="['/applocations', application.id, 'edit']">Edit</a>
+    <button (click)="deleteApplication(application.id)">Delete</button>
+  </article>
+} @empty {
+  <p>You have no applications yet.</p>
+}

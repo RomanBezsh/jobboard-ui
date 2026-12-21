@@ -1,11 +1,11 @@
 import { Component, computed, inject } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { JOBS } from '../models/jos.data';
 
 @Component({
   selector: 'app-job-details',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './job-details.html',
   styleUrl: './job-details.css'
 })

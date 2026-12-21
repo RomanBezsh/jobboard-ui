@@ -14,6 +14,8 @@
       Профіль
     </a>
 
+    <a routerLink="/applications">Applications</a>
+
     @if (auth.isLoggedIn()) {
       <button (click)="logout()">Вийти</button>
     } @else {

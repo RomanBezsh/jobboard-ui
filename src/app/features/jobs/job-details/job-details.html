@@ -1,15 +1,19 @@
 @if (job(); as vacancy) {
-    <h1>{{ vacancy.title }}</h1>
-    <p>{{ vacancy.company }}</p>
+  <h1>{{ vacancy.title }}</h1>
+  <p>{{ vacancy.company }}</p>
 
-    <p>{{ vacancy.remote ? 'Remote' : 'Office' }}</p>
-    <p>{{ vacancy.status }}</p>
+  <p>{{ vacancy.remote ? 'Remote' : 'Office' }}</p>
+  <p>{{ vacancy.status }}</p>
 
-    <h2>Технології</h2>
+  <h2>Технології</h2>
 
-    @for (tech of vacancy.stack; track $index) {
-        <span>{{ tech }}</span>
-    }
+  @for (tech of vacancy.stack; track $index) {
+    <span>{{ tech }}</span>
+  }
+
+  @if (job(); as currentJob) {
+    <a routerLink="/applications/new" [queryParams]="{ jobId: currentJob.id }"> Apply now </a>
+  }
 } @else {
-    <h1>Вакансію не знайдено</h1>
+  <h1>Вакансію не знайдено</h1>
 }

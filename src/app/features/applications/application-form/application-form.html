@@ -1,0 +1,49 @@
+@if (notFound) {
+  <p>Application not found.</p>
+} @else {
+  <h1>New application</h1>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label for="job">Job</label>
+    <select id="job" formControlName="jobId">
+      <option [ngValue]="null">Select job</option>
+
+      @for (job of jobs; track job.id) {
+        <option [ngValue]="job.id">
+          {{ job.title }}
+        </option>
+      }
+    </select>
+    @if (form.controls.jobId.invalid && form.controls.jobId.touched) {
+      <span class="error"> Please select a job. </span>
+    }
+
+    <label for="date">Date</label>
+    <input id="date" type="date" formControlName="date" />
+    @if (form.controls.date.invalid && form.controls.date.touched) {
+      <span class="error"> Date is required. </span>
+    }
+
+    <label for="status">Status</label>
+    <select formControlName="status" id="status">
+      <option value="applied">Applied</option>
+      <option value="interview">Interview</option>
+      <option value="rejected">Rejected</option>
+      <option value="offer">Offer</option>
+    </select>
+
+    <label for="note">Note</label>
+    <textarea id="note" formControlName="note"></textarea>
+    @if (form.controls.note.hasError('maxlength') && form.controls.note.touched) {
+      <span class="error"> Note must not exceed 500 characters. </span>
+    }
+
+    <label for="link">Link</label>
+    <input id="link" type="url" formControlName="link" />
+    @if (form.controls.link.hasError('invalidUrl') && form.controls.link.touched) {
+      <span class="error"> Enter a valid HTTP or HTTPS URL. </span>
+    }
+
+    <button type="submit">Save application</button>
+  </form>
+}
