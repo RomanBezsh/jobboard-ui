@@ -1,12 +1,41 @@
 <main class="container">
   <h1>Вакансії</h1>
 
+  <div class="filtres">
+    <input
+      type="text"
+      placeholder="Пошук вакансій"
+      [value]="query()"
+      (input)="query.set($any($event.target).value)"
+    />
+    <select [value]="stack()" (change)="stack.set($any($event.target).value)">
+      <option value="all">Усі технології</option>
+      <option value="C#">.NET / C#</option>
+      <option value="Angular">Angular</option>
+      <option value="Python">Python</option>
+      <option value="React">React</option>
+      <option value="Go">Go</option>
+    </select>
+
+    <label>
+      <input
+        type="checkbox"
+        [checked]="remoteOnly()"
+        (change)="remoteOnly.set($any($event.target).checked)"
+      />
+      Remote only
+    </label>
+
+  </div>
+
+  <p>Знайдено вакансій: {{ filteredJobs().length }}</p>
+
   <div class="jobs-grid">
-    @for (job of jobs; track job.id) {
+    @for (job of filteredJobs(); track job.id) {
       <app-job-card
         [job]="job"
-        [isFavorite]="favorites().includes(job.id)"
-        (favorite)="toggleFavorite($event)"
+        [isFavorite]="favorites.selected().includes(job.id)"
+        (favorite)="favorites.toggle($event)"
       />
     } @empty {
       <p>Немає доступних вакансій</p>

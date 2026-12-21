@@ -1,6 +1,7 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { JobCard } from '../job-card/job-card';
 import { JOBS } from '../models/jos.data';
+import { FavoritesStore } from '../favorites-store';
 
 @Component({
   selector: 'app-jobs-page',
@@ -9,14 +10,29 @@ import { JOBS } from '../models/jos.data';
   styleUrl: './jobs-page.css'
 })
 export class JobsPage {
-  jobs = JOBS;
-  favorites = signal<number[]>([]);
+  readonly favorites = inject(FavoritesStore);
 
-  toggleFavorite(id: number): void {
-    this.favorites.update(ids =>
-      ids.includes(id)
-        ? ids.filter(item => item !== id)
-        : [...ids, id]
-    );
-  }
+  jobs = signal(JOBS);
+  query = signal('');
+  stack = signal('all');
+  remoteOnly = signal(false);
+
+  filteredJobs = computed(() => {
+    const query = this.query().trim().toLowerCase();
+
+    return this.jobs().filter(jobs => {
+      const matchesQuery = 
+        jobs.title.toLowerCase().includes(query) ||
+        jobs.company.toLowerCase().includes(query);
+
+      const matchesStack = 
+        this.stack() === 'all' ||
+        jobs.stack.includes(this.stack())
+
+      const matchesRemote = 
+        !this.remoteOnly() || jobs.remote;
+
+      return matchesQuery && matchesStack && matchesRemote
+    })
+  })
 }
