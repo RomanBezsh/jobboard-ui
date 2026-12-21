@@ -1,0 +1,7 @@
+@for (job of jobs(); track job.id) {
+    <app-job-card 
+        [job]="job"
+        [isFavorite]="true"
+        (favorite)="favorites.toggle($event)"
+    />
+}

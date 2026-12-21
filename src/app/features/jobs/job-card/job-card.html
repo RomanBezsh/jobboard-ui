@@ -11,6 +11,8 @@
     <p>{{ job().remote ? 'Remote' : 'Office' }}</p>
     <p>{{ job().status }}</p>
 
+    <a [routerLink]="['/jobs', job().id]">Детальніше</a>
+
     <button (click)="toggleFavorite()">
         {{ isFavorite() ? 'В обраному' : 'В обране'}}
     </button>

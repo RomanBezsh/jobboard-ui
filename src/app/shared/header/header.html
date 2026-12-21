@@ -1,4 +1,23 @@
 <header>
   <h1>JobBoard</h1>
-  <span>Обране: {{ favorites.count() }}</span>
+
+  <nav>
+    <a routerLink="/jobs" routerLinkActive="active">
+      Вакансії
+    </a>
+
+    <a routerLink="/favorites" routerLinkActive="active">
+      Обране ({{ favorites.count() }})
+    </a>
+
+    <a routerLink="/profile" routerLinkActive="active">
+      Профіль
+    </a>
+
+    @if (auth.isLoggedIn()) {
+      <button (click)="logout()">Вийти</button>
+    } @else {
+      <a routerLink="/login">Увійти</a>
+    }
+  </nav>
 </header>

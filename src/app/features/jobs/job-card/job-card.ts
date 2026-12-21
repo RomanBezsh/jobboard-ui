@@ -1,8 +1,9 @@
 import { Component, input, output } from '@angular/core';
 import { Job } from '../models/job';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [],
+  imports: [RouterLink],
   selector: 'app-job-card',
   styleUrl: './job-card.css',
   templateUrl: './job-card.html',
