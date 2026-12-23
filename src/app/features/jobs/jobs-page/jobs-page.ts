@@ -19,6 +19,7 @@ import {
 } from 'rxjs';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { filterJobs } from '../jobs-filter';
 
 @Component({
   selector: 'app-jobs-page',
@@ -65,20 +66,13 @@ export class JobsPage {
       .subscribe((jobs) => this.jobs.set(jobs));
   }
 
-  filteredJobs = computed(() => {
-    const query = this.query().trim().toLowerCase();
-
-    return this.jobs().filter((jobs) => {
-      const matchesQuery =
-        jobs.title.toLowerCase().includes(query) || jobs.company.toLowerCase().includes(query);
-
-      const matchesStack = this.stack() === 'all' || jobs.stack.includes(this.stack());
-
-      const matchesRemote = !this.remoteOnly() || jobs.remote;
-
-      return matchesQuery && matchesStack && matchesRemote;
-    });
-  });
+  readonly filteredJobs = computed(() =>
+    filterJobs(this.jobs(), {
+      query: this.query(),
+      stack: this.stack(),
+      remoteOnly: this.remoteOnly(),
+    }),
+  );
 
   loadJobs(): void {
     this.retry$.next();

@@ -1,5 +1,4 @@
 import { ValidatorFn } from "@angular/forms";
-import { captureRejectionSymbol } from "events";
 
 export const httpUrlValidator: ValidatorFn = control => {
   const value = control.value?.trim();

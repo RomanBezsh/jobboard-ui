@@ -1,60 +1,125 @@
-# JobboardUi
+# JobBoard UI
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.2.
+A job search and application tracking web application built
+with Angular 22 and TypeScript.
 
-## Development server
+This project demonstrates modern Angular development practices,
+including reactive state management, REST API integration,
+form validation, routing, and automated testing.
 
-To start a local development server, run:
+## Features
 
-```bash
-ng serve
+- Job catalog with search and filtering
+- Job details pages
+- Favorites with localStorage persistence
+- Job application tracking
+- Application status management
+- Create, edit, and delete applications
+- Reactive forms with custom validators
+- Demo authentication and route guards
+- Loading, error, and empty states
+- HTTP API integration
+
+## Tech Stack
+
+- Angular 22
+- TypeScript
+- Angular Signals
+- RxJS
+- Angular Router
+- Reactive Forms
+- HttpClient
+- Vitest
+- JSON Server
+- HTML5 & CSS3
+
+## Architecture
+
+The project uses a feature-based architecture:
+
+```text
+src/app/
+├── core/
+│   ├── api/
+│   └── auth/
+├── features/
+│   ├── jobs/
+│   ├── applications/
+│   ├── favorites/
+│   ├── auth/
+│   └── profile/
+└── shared/
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Business logic, application state, API services,
+and UI components are separated for maintainability.
 
-## Code scaffolding
+## Getting Started
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### Install dependencies
 
 ```bash
-ng generate --help
+npm install
 ```
 
-## Building
+### Start the mock API
 
-To build the project run:
+In the mock API directory, run:
 
 ```bash
-ng build
+npm install
+npx json-server db.json --port 3001
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+### Start the Angular application
 
 ```bash
-ng test
+npx ng serve --proxy-config proxy.conf.json
 ```
 
-## Running end-to-end tests
+Open http://localhost:4200 in your browser.
 
-For end-to-end (e2e) testing, run:
+## Testing
+
+The project includes 47 passing automated tests
+across 16 test files.
+
+Test coverage includes:
+
+- Favorites store
+- Job filtering
+- HTTP requests and error handling
+- Application CRUD API
+- Reactive form validation
+- Duplicate submission prevention
+- Component initialization
+
+Run tests:
 
 ```bash
-ng e2e
+npm test -- --watch=false
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Production Build
 
-## Additional Resources
+```bash
+npm run build
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
-# jobboard-ui
+Build artifacts are generated in the `dist/` directory.
+
+## Limitations
+
+- The backend uses JSON Server for development purposes.
+- Authentication is implemented in demo mode.
+- A production backend and server-side authorization
+  are not implemented.
+- Direct navigation to application editing may require
+  previously loaded application data.
+
+## Author
+
+Roman Bezshyiko
+
+Developed as a portfolio project to practice modern
+Angular development.

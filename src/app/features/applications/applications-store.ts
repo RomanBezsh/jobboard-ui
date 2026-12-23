@@ -1,5 +1,4 @@
-import { inject, Injectable, Service, signal } from '@angular/core';
-import { sign } from 'crypto';
+import { inject, Injectable, signal } from '@angular/core';
 import { Application, ApplicationDto } from './models/applications';
 import { ApplicationsApi } from '../../core/api/applications-api';
 import { finalize, Observable, tap } from 'rxjs';

@@ -61,53 +61,43 @@ export class ApplicationForm {
   readonly error = signal('');
 
   submit(): void {
-    if (this.form.invalid || this.submitting()) {
-      return;
-    }
-
-    this.form.markAllAsTouched();
-    this.errorMessage = '';
-
-    if (this.notFound || this.form.invalid) {
-      return;
-    }
-
-    const { jobId, ...data } = this.form.getRawValue();
-
-    if (jobId === null) {
-      return;
-    }
-
-    const dto = {
-      ...data,
-      jobId,
-    };
-
-    try {
-      if (this.editingId) {
-        this.store.update(this.editingId, dto);
-      } else {
-        this.submitting.set(true);
-        this.error.set('');
-
-        this.store
-          .add(dto)
-          .pipe(finalize(() => this.submitting.set(false)))
-          .subscribe({
-            next: () => {
-              this.router.navigate(['/applications']);
-            },
-            error: () => {
-              this.error.set('Failed to create application');
-            },
-          });
-      }
-
-      this.router.navigate(['/applications']);
-    } catch {
-      this.errorMessage = 'Failed to save application.';
-    }
+  if (this.submitting() || this.notFound) {
+    return;
   }
+
+  this.form.markAllAsTouched();
+
+  if (this.form.invalid) {
+    return;
+  }
+
+  const { jobId, ...data } = this.form.getRawValue();
+
+  if (jobId === null) {
+    return;
+  }
+
+  const dto = { ...data, jobId };
+
+  this.submitting.set(true);
+  this.error.set('');
+  this.errorMessage = '';
+
+  const request$ = this.editingId
+    ? this.store.update(this.editingId, dto)
+    : this.store.add(dto);
+
+  request$
+    .pipe(finalize(() => this.submitting.set(false)))
+    .subscribe({
+      next: () => {
+        this.router.navigate(['/applications']);
+      },
+      error: () => {
+        this.error.set('Failed to save application');
+      },
+    });
+}
 
   ngOnInit(): void {
     this.editingId = this.route.snapshot.paramMap.get('id');
