@@ -5,8 +5,7 @@
     <input
       type="text"
       placeholder="Пошук вакансій"
-      [value]="query()"
-      (input)="query.set($any($event.target).value)"
+      [formControl]="searchControl"
     />
     <select [value]="stack()" (change)="stack.set($any($event.target).value)">
       <option value="all">Усі технології</option>
@@ -25,20 +24,28 @@
       />
       Remote only
     </label>
-
   </div>
 
   <p>Знайдено вакансій: {{ filteredJobs().length }}</p>
 
-  <div class="jobs-grid">
-    @for (job of filteredJobs(); track job.id) {
-      <app-job-card
-        [job]="job"
-        [isFavorite]="favorites.selected().includes(job.id)"
-        (favorite)="favorites.toggle($event)"
-      />
-    } @empty {
-      <p>Немає доступних вакансій</p>
-    }
-  </div>
+  @if (loading()) {
+    <p>Loading jobs...</p>
+  } @else if (error()) {
+    <p>{{ error() }}</p>
+    <button (click)="loadJobs()">Retry</button>
+  } @else if (filteredJobs().length === 0) {
+    <p>No jobs found</p>
+  } @else {
+    <div class="jobs-grid">
+      @for (job of filteredJobs(); track job.id) {
+        <app-job-card
+          [job]="job"
+          [isFavorite]="favorites.selected().includes(job.id)"
+          (favorite)="favorites.toggle($event)"
+        />
+      } @empty {
+        <p>Немає доступних вакансій</p>
+      }
+    </div>
+  }
 </main>

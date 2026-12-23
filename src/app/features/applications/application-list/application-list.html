@@ -2,17 +2,29 @@
 
 <a routerLink="/applications/new"> New application </a>
 
-@for (application of applications(); track application.id) {
-  <article>
-    <h3>{{ getJobTitle(application.jobId) }}</h3>
+@if (loading()) {
+  <p>Loading...</p>
+} @else {
+  @for (application of applications(); track application.id) {
+    <article>
+      <h3>{{ getJobTitle(application.jobId) }}</h3>
 
-    <p>{{ application.date }}</p>
-    <p>{{ application.status }}</p>
-    <p>{{ application.note }}</p>
+      <p>{{ application.date }}</p>
+      <select
+        [value]="application.status"
+        (change)="updateStatus(application.id, $any($event.target).value)"
+      >
+        <option value="applied">Applied</option>
+        <option value="interview">Interview</option>
+        <option value="rejected">Rejected</option>
+        <option value="offer">Offer</option>
+      </select>
+      <p>{{ application.note }}</p>
 
-    <a [routerLink]="['/applocations', application.id, 'edit']">Edit</a>
-    <button (click)="deleteApplication(application.id)">Delete</button>
-  </article>
-} @empty {
-  <p>You have no applications yet.</p>
+      <a [routerLink]="['/applications', application.id, 'edit']">Edit</a>
+      <button (click)="deleteApplication(application.id)">Delete</button>
+    </article>
+  } @empty {
+    <p>You have no applications yet.</p>
+  }
 }

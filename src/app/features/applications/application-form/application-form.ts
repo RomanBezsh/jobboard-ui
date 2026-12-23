@@ -10,6 +10,7 @@ import {
   dateValidator,
   httpUrlValidator,
 } from '../validators/application.validators';
+import { finalize } from 'rxjs';
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -56,7 +57,14 @@ export class ApplicationForm {
     }),
   });
 
+  readonly submitting = signal(false);
+  readonly error = signal('');
+
   submit(): void {
+    if (this.form.invalid || this.submitting()) {
+      return;
+    }
+
     this.form.markAllAsTouched();
     this.errorMessage = '';
 
@@ -79,7 +87,20 @@ export class ApplicationForm {
       if (this.editingId) {
         this.store.update(this.editingId, dto);
       } else {
-        this.store.add(dto);
+        this.submitting.set(true);
+        this.error.set('');
+
+        this.store
+          .add(dto)
+          .pipe(finalize(() => this.submitting.set(false)))
+          .subscribe({
+            next: () => {
+              this.router.navigate(['/applications']);
+            },
+            error: () => {
+              this.error.set('Failed to create application');
+            },
+          });
       }
 
       this.router.navigate(['/applications']);

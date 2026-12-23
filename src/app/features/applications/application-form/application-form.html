@@ -44,6 +44,12 @@
       <span class="error"> Enter a valid HTTP or HTTPS URL. </span>
     }
 
-    <button type="submit">Save application</button>
+    @if (error()) {
+      <p>{{ error() }}</p>
+    }
+
+    <button type="submit" [disabled]="form.invalid || submitting()">
+      {{ submitting() ? 'Submitting...' : 'Submit' }}
+    </button>
   </form>
 }
